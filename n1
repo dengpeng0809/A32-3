@@ -721,6 +721,80 @@
     </header>
 
     <div class="container">
+        <!-- 屏蔽压差模型推导 -->
+        <div class="card fade-in">
+            <div class="card-header">
+                <div class="card-header-icon accent">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3z"/>
+                        <path d="M7 7h10v10H7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="card-title">屏蔽压差计算模型推导</div>
+                    <div class="card-subtitle">导流能力、压力分布与水侵过程</div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="divider-label">2.1 导流能力</div>
+                <div class="formula-box">
+                    <strong>2.1.1 导流能力模型（流度 mobility）</strong><br>
+                    λ<sub>w</sub> = k<sub>w</sub>k<sub>rw</sub>/μ<sub>w</sub><br>
+                    λ<sub>o</sub> = k<sub>o</sub>k<sub>ro</sub>/μ<sub>o</sub><br>
+                    胶体阻隔段流度（b为影响系数）：<br>
+                    λ<sub>w</sub><sup>(b)</sup> = b k<sub>w</sub>k<sub>rw</sub>/μ<sub>w</sub> = k<sub>b</sub>k<sub>rw</sub>/μ<sub>w</sub>
+                </div>
+                <div class="formula-box">
+                    <strong>2.1.2 导流能力基本关系</strong><br>
+                    u<sub>T</sub>(x,z,t) = - (k/μ) ∂p/∂x = -λ<sub>T</sub>(x,z,t) ∂p/∂x<br>
+                    其中 λ<sub>T</sub>(x,z,t) = λ<sub>w</sub>(x,z,t) + λ<sub>o</sub>(x,z,t)<br>
+                    单位宽度体积流量：Q(x,t) = ∫<sub>0</sub><sup>H</sup> u<sub>T</sub>(x,z,t) dz<br>
+                    不可压缩条件下 q(t) = Q(x,t) = - (∂p/∂x) ∫<sub>0</sub><sup>H</sup> λ<sub>T</sub>(x,z,t) dz<br>
+                    定义传导率 T(x,t) = ∫<sub>0</sub><sup>H</sup> λ<sub>T</sub>(x,z,t) dz<br>
+                    得到关系式：∂p/∂x = - q(t)/T(x,t) （式 1）
+                </div>
+                <div class="formula-box">
+                    <strong>2.1.3 导流能力表征（阻隔段/非阻隔段）</strong><br>
+                    非阻隔段：T<sub>Non</sub>(x,t) = λ<sub>w</sub>η(x,t) + λ<sub>o</sub>[H - η(x,t)] （式 2-a）<br>
+                    阻隔段：<br>
+                    T<sub>block</sub>(x,t) =
+                    { λ<sub>o</sub>[H-h]，η &lt; h；<br>
+                    λ<sub>w</sub><sup>(b)</sup>(η(x,t)-h) + λ<sub>o</sub>(H-η(x,t))，η &gt; h } （式 2-b）
+                </div>
+
+                <div class="divider-label">2.2 压力分布</div>
+                <div class="formula-box">
+                    基于式 (1)，两侧积分：<br>
+                    p(L,t) - p(0,t) = -Δp = - q(t) ∫<sub>0</sub><sup>L</sup> [1 / T(x,t)] dx<br>
+                    得到流量：q(t) = Δp / ∫<sub>0</sub><sup>L</sup> [dx / T(x,t)]<br>
+                    压力分布：p(x,t) = p(L,t) + q(t) ∫<sub>x</sub><sup>L</sup> [dx′ / T(x′,t)] （式 2）
+                </div>
+                <div class="formula-box">
+                    左侧水侵段压力分布（分段积分表达）：<br>
+                    p(x,t) = p<sub>out</sub> + q(t) [ (L-x*)/(λ<sub>o</sub>H) + ∫ (dx′/T<sub>Non</sub>) + ∫ (dx′/T<sub>b</sub>) + ∫ (dx′/T<sub>Non</sub>) ]<br>
+                    右侧未水侵段：p(x,t) = p<sub>out</sub> + (q(t)/(λ<sub>o</sub>H))(L-x)
+                </div>
+
+                <div class="divider-label">2.3 水侵过程</div>
+                <div class="formula-box">
+                    表征方程：φ ∂η/∂t + ∂(q(t) f(x,η))/∂x = 0<br>
+                    分流函数：f<sub>w</sub> = λ<sub>w</sub> / (λ<sub>w</sub> + λ<sub>o</sub>)<br>
+                    非阻隔段：T<sub>non</sub> = λ<sub>w</sub>η + λ<sub>o</sub>(H-η)，f<sub>non</sub>(η) = λ<sub>w</sub>η / T<sub>non</sub><br>
+                    阻隔段：T<sub>b</sub>(η) = { λ<sub>o</sub>(H-h)，η ≤ h；λ<sub>w</sub><sup>(b)</sup>(η-h) + λ<sub>o</sub>(H-η)，η &gt; h }<br>
+                    f<sub>b</sub>(η) = 0 (η ≤ h)；f<sub>b</sub>(η) = λ<sub>w</sub><sup>(b)</sup>(η-h) / [λ<sub>w</sub><sup>(b)</sup>(η-h) + λ<sub>o</sub>(H-η)] (η &gt; h)
+                </div>
+                <div class="formula-box">
+                    <strong>2.3.2 有限体积求解（Rusanov）</strong><br>
+                    T<sub>i</sub><sup>n</sup> = T(x<sub>i</sub>, η<sub>i</sub><sup>n</sup>)，f<sub>i</sub><sup>n</sup> = f(x<sub>i</sub>, η<sub>i</sub><sup>n</sup>)<br>
+                    定压差：q<sup>n</sup> = Δp / Σ (Δx / T<sub>i</sub><sup>n</sup>)；定流量：q<sup>n</sup> = q<br>
+                    g<sub>i</sub> = (q<sup>n</sup>/φ) f<sub>i</sub><sup>n</sup><br>
+                    F<sub>i+1/2</sub> = 1/2 (g<sub>i</sub> + g<sub>i+1</sub>) - 1/2 a<sub>i+1/2</sub>(η<sub>i+1</sub><sup>n</sup> - η<sub>i</sub><sup>n</sup>)<br>
+                    a<sub>i+1/2</sub> = (q<sup>n</sup>/φ) max(|∂<sub>η</sub>f(x<sub>i</sub>,η<sub>i</sub><sup>n</sup>)|, |∂<sub>η</sub>f(x<sub>i+1</sub>,η<sub>i+1</sub><sup>n</sup>)|)<br>
+                    CFL：Δt<sup>n</sup> ≤ CFL · Δx / max a<sub>i+1/2</sub><br>
+                    显式更新：η<sub>i</sub><sup>n+1</sup> = η<sub>i</sub><sup>n</sup> - (Δt<sup>n</sup>/(φ Δx))(F<sub>i+1/2</sub> - F<sub>i-1/2</sub>)
+                </div>
+            </div>
+        </div>
         <!-- 基础参数 -->
         <div class="card fade-in">
             <div class="card-header">
